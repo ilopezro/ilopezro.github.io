@@ -1,19 +1,28 @@
-# README
+# ilopezro.github.io
 
-Welcome to my person webpage! This is a source code for the
-react front-end application that is hosted on Github pages that
-showcases my software engineering portfolio.
+Personal site for Isai Lopez Rodas, statically exported with Next.js and deployed to GitHub Pages.
 
-## Technologies Used
+## Stack
 
-- React 17
-- Node 23.11.0
-- [asdf](https://github.com/asdf-vm/asdf) for version management
-- `eslint` and `prettier` to enforce code quality
+- Next.js (static export) + React 19 + TypeScript
+- Tailwind CSS v4 + Motion
+- Node.js (see `.tool-versions`) + npm
+- ESLint, Prettier, Knip, and Husky
 
-## Local Setup
+## Local Development
 
-- Using `asdf` run, `asdf install` to install correct correct `node` versions needed for this project
-  - Alternatively, install `Node 23.11.0` to run this project
-- Install dependencies by running `yarn`
-- Run app locally by running: `yarn start` and webapp should be available on `http://localhost:3000/`
+```bash
+npm ci
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+## Checks & Production Build
+
+```bash
+npm run lint
+npm run check:ts
+npm run knip
+npm run build
+```

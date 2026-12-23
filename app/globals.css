@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+
+:root,
+[data-vibe='sunshine'] {
+  --bg: #fffbf2;
+  --surface: #ffffff;
+  --surface-alt: #fff3c4;
+  --ink: #171717;
+  --muted: #525252;
+  --border: #171717;
+  --accent: #ffd23f;
+  --accent-2: #ff6b6b;
+  --accent-3: #4ecdc4;
+  --dot: rgba(23, 23, 23, 0.11);
+  --shadow: #171717;
+}
+
+[data-vibe='matcha'] {
+  --bg: #f6fbf7;
+  --surface: #ffffff;
+  --surface-alt: #dcfce7;
+  --ink: #14261c;
+  --muted: #4b6355;
+  --border: #14261c;
+  --accent: #86efac;
+  --accent-2: #fda4af;
+  --accent-3: #fde047;
+  --dot: rgba(20, 38, 28, 0.1);
+  --shadow: #14261c;
+}
+
+[data-vibe='electric'] {
+  --bg: #f7f5ff;
+  --surface: #ffffff;
+  --surface-alt: #ede9fe;
+  --ink: #18142e;
+  --muted: #524c72;
+  --border: #18142e;
+  --accent: #c4b5fd;
+  --accent-2: #67e8f9;
+  --accent-3: #fdba74;
+  --dot: rgba(24, 20, 46, 0.1);
+  --shadow: #18142e;
+}
+
+[data-vibe='night'] {
+  --bg: #111116;
+  --surface: #1b1b24;
+  --surface-alt: #262634;
+  --ink: #f8fafc;
+  --muted: #a1a1b5;
+  --border: #f8fafc;
+  --accent: #fde047;
+  --accent-2: #fb7185;
+  --accent-3: #5eead4;
+  --dot: rgba(248, 250, 252, 0.08);
+  --shadow: #000000;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+  transition:
+    background-color 260ms ease,
+    color 260ms ease;
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.tactile-card {
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 5px 5px 0 0 var(--shadow);
+  transition:
+    background-color 260ms ease,
+    border-color 260ms ease,
+    box-shadow 200ms ease;
+}
+
+.tactile-pill {
+  border: 2px solid var(--border);
+  box-shadow: 3px 3px 0 0 var(--shadow);
+}

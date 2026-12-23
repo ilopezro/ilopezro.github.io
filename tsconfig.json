@@ -1,12 +1,12 @@
 {
   "compilerOptions": {
-    "experimentalDecorators": true,
     "baseUrl": ".",
-    "target": "ES6",
+    "target": "ES2022",
     "lib": [
       "ESNext",
       "ESNext.AsyncIterable",
-      "DOM"
+      "DOM",
+      "DOM.Iterable"
     ],
     "allowJs": false,
     "skipLibCheck": true,
@@ -29,16 +29,18 @@
       }
     ],
     "paths": {
-      "@app/components/*": [
-        "app/components/*"
+      "@app/*": [
+        "app/*"
       ]
     }
   },
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "build"
   ],
   "include": [
-    "app/*",
+    "next-env.d.ts",
+    "app/**/*",
     "build/types/**/*.ts",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
