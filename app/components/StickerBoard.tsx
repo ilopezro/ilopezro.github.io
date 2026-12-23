@@ -1,30 +1,23 @@
 'use client';
 
-import { useRef, useState, type KeyboardEvent } from 'react';
-import { motion } from 'motion/react';
+import { useRef, useState, type KeyboardEvent, type RefObject } from 'react';
+import { motion, useMotionValue } from 'motion/react';
 import { RotateCcw, Sparkles } from 'lucide-react';
-import { INITIAL_STICKERS } from '@app/data/profile';
-
-type OffsetMap = Record<string, { dx: number; dy: number }>;
+import { INITIAL_STICKERS, type StickerItem } from '@app/data/profile';
 
 const KEYBOARD_STEP = 16;
 
-export function StickerBoard() {
-  const boardRef = useRef<HTMLDivElement>(null);
-  const [resetKey, setResetKey] = useState(0);
-  const [offsets, setOffsets] = useState<OffsetMap>({});
+type StickerProps = {
+  sticker: StickerItem;
+  index: number;
+  boardRef: RefObject<HTMLDivElement | null>;
+};
 
-  const handleReset = () => {
-    setOffsets({});
-    setResetKey((count) => count + 1);
-  };
+function Sticker({ sticker, index, boardRef }: StickerProps) {
+  const x = useMotionValue(sticker.x);
+  const y = useMotionValue(sticker.y);
 
-  const handleKeyDown = (
-    event: KeyboardEvent<HTMLDivElement>,
-    id: string,
-    baseX: number,
-    baseY: number,
-  ) => {
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     let stepX = 0;
     let stepY = 0;
     if (event.key === 'ArrowLeft') stepX = -KEYBOARD_STEP;
@@ -35,19 +28,54 @@ export function StickerBoard() {
 
     event.preventDefault();
     const board = boardRef.current;
-    const maxX = board ? Math.max(0, board.clientWidth - 110) : 220;
-    const maxY = board ? Math.max(0, board.clientHeight - 44) : 220;
+    const stickerWidth = event.currentTarget.offsetWidth;
+    const stickerHeight = event.currentTarget.offsetHeight;
+    const maxX = board ? Math.max(0, board.clientWidth - stickerWidth) : 220;
+    const maxY = board ? Math.max(0, board.clientHeight - stickerHeight) : 220;
 
-    setOffsets((prev) => {
-      const current = prev[id] ?? { dx: 0, dy: 0 };
-      const nextX = Math.min(maxX, Math.max(0, baseX + current.dx + stepX));
-      const nextY = Math.min(maxY, Math.max(0, baseY + current.dy + stepY));
-      return {
-        ...prev,
-        [id]: { dx: nextX - baseX, dy: nextY - baseY },
-      };
-    });
+    x.set(Math.min(maxX, Math.max(0, x.get() + stepX)));
+    y.set(Math.min(maxY, Math.max(0, y.get() + stepY)));
   };
+
+  return (
+    <motion.div
+      role='button'
+      tabIndex={0}
+      aria-label={`${sticker.label} sticker. Use arrow keys or drag to move.`}
+      onKeyDown={handleKeyDown}
+      drag
+      dragConstraints={boardRef}
+      dragElastic={0.18}
+      dragMomentum
+      initial={{
+        opacity: 0,
+        scale: 0.7,
+        rotate: sticker.rotate,
+      }}
+      animate={{
+        opacity: 1,
+        scale: 1,
+        rotate: sticker.rotate,
+      }}
+      transition={{
+        type: 'spring',
+        stiffness: 260,
+        damping: 20,
+        delay: 0.2 + index * 0.05,
+      }}
+      whileHover={{ scale: 1.07, zIndex: 20 }}
+      whileDrag={{ scale: 1.12, rotate: 0, zIndex: 30 }}
+      style={{ x, y, backgroundColor: sticker.color }}
+      className='tactile-pill font-display absolute cursor-grab rounded-full px-3.5 py-1.5 text-sm font-bold text-neutral-900 select-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] focus-visible:ring-offset-2 focus-visible:outline-none active:cursor-grabbing'
+    >
+      {sticker.label}
+    </motion.div>
+  );
+}
+
+export function StickerBoard() {
+  const boardRef = useRef<HTMLDivElement>(null);
+  const [resetKey, setResetKey] = useState(0);
 
   return (
     <motion.div
@@ -65,7 +93,7 @@ export function StickerBoard() {
           type='button'
           whileHover={{ rotate: -25 }}
           whileTap={{ scale: 0.9 }}
-          onClick={handleReset}
+          onClick={() => setResetKey((count) => count + 1)}
           className='inline-flex cursor-pointer items-center gap-1 rounded-lg border-2 border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-xs font-semibold'
           aria-label='Reset sticker positions'
         >
@@ -79,50 +107,14 @@ export function StickerBoard() {
         key={resetKey}
         className='relative flex-1 overflow-hidden rounded-2xl border-2 border-dashed border-[var(--border)]/35 bg-[var(--bg)]/70'
       >
-        {INITIAL_STICKERS.map((sticker, index) => {
-          const offset = offsets[sticker.id] ?? { dx: 0, dy: 0 };
-          return (
-            <motion.div
-              key={sticker.id}
-              role='button'
-              tabIndex={0}
-              aria-label={`${sticker.label} sticker. Use arrow keys or drag to move.`}
-              onKeyDown={(event) =>
-                handleKeyDown(event, sticker.id, sticker.x, sticker.y)
-              }
-              drag
-              dragConstraints={boardRef}
-              dragElastic={0.18}
-              dragMomentum
-              initial={{
-                opacity: 0,
-                scale: 0.7,
-                x: sticker.x,
-                y: sticker.y,
-                rotate: sticker.rotate,
-              }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                x: sticker.x + offset.dx,
-                y: sticker.y + offset.dy,
-                rotate: sticker.rotate,
-              }}
-              transition={{
-                type: 'spring',
-                stiffness: 260,
-                damping: 20,
-                delay: 0.2 + index * 0.05,
-              }}
-              whileHover={{ scale: 1.07, zIndex: 20 }}
-              whileDrag={{ scale: 1.12, rotate: 0, zIndex: 30 }}
-              style={{ backgroundColor: sticker.color }}
-              className='tactile-pill font-display absolute cursor-grab rounded-full px-3.5 py-1.5 text-sm font-bold text-neutral-900 select-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] focus-visible:ring-offset-2 focus-visible:outline-none active:cursor-grabbing'
-            >
-              {sticker.label}
-            </motion.div>
-          );
-        })}
+        {INITIAL_STICKERS.map((sticker, index) => (
+          <Sticker
+            key={sticker.id}
+            sticker={sticker}
+            index={index}
+            boardRef={boardRef}
+          />
+        ))}
       </div>
     </motion.div>
   );
