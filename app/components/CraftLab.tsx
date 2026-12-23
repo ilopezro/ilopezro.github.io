@@ -1,12 +1,19 @@
 'use client';
 
 import { useRef, useState, type MouseEvent } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 import { Layers, Shuffle, Sliders, Zap } from 'lucide-react';
 import { STACK_ITEMS } from '@app/data/profile';
 
 function TiltPhilosophyCard() {
   const cardRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
   const pointerX = useMotionValue(0.5);
   const pointerY = useMotionValue(0.5);
 
@@ -20,6 +27,7 @@ function TiltPhilosophyCard() {
   });
 
   const handleMove = (event: MouseEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion) return;
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();

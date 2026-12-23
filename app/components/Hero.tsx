@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Hand, MapPin } from 'lucide-react';
 import { SOCIAL_LINKS } from '@app/data/profile';
 import { MagneticLink } from '@app/components/MagneticButton';
@@ -19,11 +19,13 @@ type BurstParticle = {
 const BURST_COLORS = ['#FFD23F', '#FF6B6B', '#4ECDC4', '#C4B5FD', '#86EFAC'];
 
 export function Hero() {
+  const prefersReducedMotion = useReducedMotion();
   const [waves, setWaves] = useState(0);
   const [particles, setParticles] = useState<BurstParticle[]>([]);
 
   const handleWave = () => {
     setWaves((count) => count + 1);
+    if (prefersReducedMotion) return;
     const seed = Date.now();
     const nextParticles: BurstParticle[] = Array.from(
       { length: 10 },
@@ -55,7 +57,7 @@ export function Hero() {
           className='tactile-pill mb-6 inline-flex items-center gap-2 rounded-full bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold sm:text-sm'
         >
           <span className='relative flex h-2.5 w-2.5'>
-            <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75' />
+            <span className='motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75' />
             <span className='relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500' />
           </span>
           <MapPin className='h-3.5 w-3.5 opacity-70' />

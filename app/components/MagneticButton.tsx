@@ -1,7 +1,12 @@
 'use client';
 
 import { useRef, type MouseEvent, type ReactNode } from 'react';
-import { motion, useMotionValue, useSpring } from 'motion/react';
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from 'motion/react';
 
 type MagneticLinkProps = {
   href: string;
@@ -19,12 +24,14 @@ export function MagneticLink({
   ariaLabel,
 }: MagneticLinkProps) {
   const ref = useRef<HTMLAnchorElement>(null);
+  const prefersReducedMotion = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 320, damping: 20, mass: 0.4 });
   const springY = useSpring(y, { stiffness: 320, damping: 20, mass: 0.4 });
 
   const handleMouseMove = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (prefersReducedMotion) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
