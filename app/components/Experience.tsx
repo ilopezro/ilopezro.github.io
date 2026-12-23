@@ -7,7 +7,7 @@ import { EXPERIENCE } from '@app/data/profile';
 
 export function Experience() {
   const [selectedId, setSelectedId] = useState(EXPERIENCE[0].id);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const tabListRef = useRef<Array<HTMLButtonElement | null>>([]);
   const current =
     EXPERIENCE.find((item) => item.id === selectedId) ?? EXPERIENCE[0];
 
@@ -29,7 +29,7 @@ export function Experience() {
 
     event.preventDefault();
     setSelectedId(EXPERIENCE[nextIndex].id);
-    tabRefs.current[nextIndex]?.focus();
+    tabListRef.current[nextIndex]?.focus();
   };
 
   return (
@@ -64,7 +64,7 @@ export function Experience() {
               <button
                 key={item.id}
                 ref={(el) => {
-                  tabRefs.current[index] = el;
+                  tabListRef.current[index] = el;
                 }}
                 id={`experience-tab-${item.id}`}
                 type='button'

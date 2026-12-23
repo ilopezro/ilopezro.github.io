@@ -40,7 +40,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       'Shipping full-stack product features with tight feedback loops from prototype to production.',
     ],
     metrics: ['Current Role', 'San Francisco'],
-    tags: ['TypeScript', 'React', 'Full-Stack', 'Automation'],
+    tags: ['Python', 'TypeScript', 'React', 'Full-Stack', 'Automation'],
     accentVar: 'var(--accent)',
   },
   {
@@ -158,6 +158,7 @@ export const INITIAL_STICKERS: StickerItem[] = [
 
 export const STACK_ITEMS = [
   { id: 'ts', name: 'TypeScript', tone: '#93C5FD' },
+  { id: 'python', name: 'Python', tone: '#FDE68A' },
   { id: 'react', name: 'React', tone: '#67E8F9' },
   { id: 'next', name: 'Next.js', tone: '#FFD23F' },
   { id: 'motion', name: 'Motion', tone: '#FDA4AF' },
