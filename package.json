@@ -4,12 +4,13 @@
   "private": true,
   "homepage": "https://ilopezro.github.io",
   "dependencies": {
-    "next": "^16.3.4",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "scripts": {
-    "deploy": "gh-pages -b gh-pages -d build",
     "lint": "eslint 'app/**/*.{ts,tsx}'",
     "dev": "next dev --turbopack",
     "build": "next build",
@@ -33,6 +34,7 @@
   "devDependencies": {
     "@eslint-react/eslint-plugin": "^5.19.0",
     "@eslint/js": "^9.39.1",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.13.4",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
@@ -41,13 +43,14 @@
     "eslint-import-resolver-typescript": "^4.4.5",
     "eslint-plugin-import-x": "^4.17.1",
     "eslint-plugin-prettier": "5.5.4",
-    "gh-pages": "^6.3.0",
     "globals": "^16.5.0",
     "husky": "^9.1.7",
     "jiti": "^2.6.1",
     "knip": "^6.35.1",
     "lint-staged": "^16.2.7",
+    "postcss": "^8.5.35",
     "prettier": "3.6.2",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.70.0"
   }
