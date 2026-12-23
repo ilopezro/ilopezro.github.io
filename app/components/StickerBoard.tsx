@@ -30,11 +30,22 @@ function Sticker({ sticker, index, boardRef }: StickerProps) {
     const board = boardRef.current;
     const stickerWidth = event.currentTarget.offsetWidth;
     const stickerHeight = event.currentTarget.offsetHeight;
-    const maxX = board ? Math.max(0, board.clientWidth - stickerWidth) : 220;
-    const maxY = board ? Math.max(0, board.clientHeight - stickerHeight) : 220;
+    const rad = (Math.abs(sticker.rotate) * Math.PI) / 180;
+    const rotatedWidth =
+      stickerWidth * Math.cos(rad) + stickerHeight * Math.sin(rad);
+    const rotatedHeight =
+      stickerWidth * Math.sin(rad) + stickerHeight * Math.cos(rad);
+    const padX = Math.ceil((rotatedWidth - stickerWidth) / 2) + 6;
+    const padY = Math.ceil((rotatedHeight - stickerHeight) / 2) + 6;
+    const maxX = board
+      ? Math.max(padX, board.clientWidth - stickerWidth - padX)
+      : 220;
+    const maxY = board
+      ? Math.max(padY, board.clientHeight - stickerHeight - padY)
+      : 220;
 
-    x.set(Math.min(maxX, Math.max(0, x.get() + stepX)));
-    y.set(Math.min(maxY, Math.max(0, y.get() + stepY)));
+    x.set(Math.min(maxX, Math.max(padX, x.get() + stepX)));
+    y.set(Math.min(maxY, Math.max(padY, y.get() + stepY)));
   };
 
   return (
@@ -66,7 +77,7 @@ function Sticker({ sticker, index, boardRef }: StickerProps) {
       whileHover={{ scale: 1.07, zIndex: 20 }}
       whileDrag={{ scale: 1.12, rotate: 0, zIndex: 30 }}
       style={{ x, y, backgroundColor: sticker.color }}
-      className='tactile-pill font-display absolute cursor-grab rounded-full px-3.5 py-1.5 text-sm font-bold text-neutral-900 select-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] focus-visible:ring-offset-2 focus-visible:outline-none active:cursor-grabbing'
+      className='tactile-pill font-display absolute cursor-grab rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap text-neutral-900 select-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] focus-visible:ring-offset-2 focus-visible:outline-none active:cursor-grabbing sm:px-3.5 sm:py-1.5 sm:text-sm'
     >
       {sticker.label}
     </motion.div>

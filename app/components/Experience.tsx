@@ -71,7 +71,7 @@ export function Experience() {
                 role='tab'
                 tabIndex={active ? 0 : -1}
                 aria-selected={active}
-                aria-controls={`experience-panel-${item.id}`}
+                aria-controls='experience-tabpanel'
                 onClick={() => setSelectedId(item.id)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
                 className='relative shrink-0 cursor-pointer rounded-2xl px-4 py-3.5 text-left transition-transform focus-visible:ring-2 focus-visible:ring-[var(--ink)] focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98]'
@@ -105,14 +105,16 @@ export function Experience() {
           })}
         </div>
 
-        <div className='lg:col-span-8'>
+        <div
+          id='experience-tabpanel'
+          role='tabpanel'
+          aria-labelledby={`experience-tab-${current.id}`}
+          tabIndex={0}
+          className='lg:col-span-8'
+        >
           <AnimatePresence mode='wait'>
             <motion.article
               key={current.id}
-              id={`experience-panel-${current.id}`}
-              role='tabpanel'
-              aria-labelledby={`experience-tab-${current.id}`}
-              tabIndex={0}
               initial={{ opacity: 0, y: 14, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
