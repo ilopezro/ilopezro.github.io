@@ -26,27 +26,21 @@ jobs:
         with:
           node-version-file: '.tool-versions'
           cache: 'npm'
+      - name: Cache node_modules
+        id: node-modules-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('.tool-versions', 'package.json', 'package-lock.json') }}
       - name: Install Dependencies
-        run: npm ci
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        run: npm ci --prefer-offline --no-audit --no-fund
       - name: Run Linter
         run: npm run lint
       - name: Run Type Checker
         run: npm run check:ts
       - name: Run Knip
         run: npm run knip
-
-  build:
-    runs-on: ubuntu-latest
-    needs: [static-analysis]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: '.tool-versions'
-          cache: 'npm'
-      - name: Install Dependencies
-        run: npm ci
       - name: Configure Pages
         if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
@@ -60,7 +54,7 @@ jobs:
 
   deploy:
     runs-on: ubuntu-latest
-    needs: [build]
+    needs: [static-analysis]
     if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
