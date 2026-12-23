@@ -156,7 +156,7 @@ export function Hero() {
               onClick={handleWave}
               whileHover={{ scale: 1.04, rotate: -2 }}
               whileTap={{ scale: 0.92, rotate: 6 }}
-              className='tactile-pill font-display inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-[var(--surface-alt)] px-4 py-3 text-sm font-bold text-neutral-900 dark:text-[var(--ink)]'
+              className='tactile-pill font-display inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-[var(--surface-alt)] px-4 py-3 text-sm font-bold text-[var(--ink)]'
             >
               <Hand className='h-4 w-4' />
               {waves === 0 ? 'Say hi' : `Hi! ×${waves}`}
