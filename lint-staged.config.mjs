@@ -4,6 +4,6 @@
  */
 export default {
   '**/*.{ts,tsx,mjs}': (files) => {
-    return files.map((file) => `npx eslint ${file} --fix`);
+    return files.map((file) => `pnpm exec eslint ${file} --fix`);
   },
 };

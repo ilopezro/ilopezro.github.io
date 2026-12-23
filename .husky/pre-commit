@@ -1,7 +1,7 @@
 echo "Running Linter"
 echo "================="
-npx lint-staged
+pnpm exec lint-staged
 
 echo "\nChecking Typescript"
 echo "================="
-npx tsc --noEmit
+pnpm exec tsc --noEmit
