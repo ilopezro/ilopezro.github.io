@@ -2,6 +2,7 @@
   "name": "ilopezro.github.io",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@12.30.1",
   "homepage": "https://ilopezro.github.io",
   "dependencies": {
     "lucide-react": "^1.96.0",
@@ -14,7 +15,7 @@
     "lint": "eslint 'app/**/*.{ts,tsx}'",
     "dev": "next dev --turbopack",
     "build": "next build",
-    "start": "npx serve@latest ./build",
+    "start": "pnpm dlx serve@latest ./build",
     "prepare": "husky",
     "check:ts": "tsc --noEmit",
     "knip": "knip"

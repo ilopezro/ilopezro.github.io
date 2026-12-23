@@ -6,14 +6,14 @@ Personal site for Isai Lopez Rodas, statically exported with Next.js and deploye
 
 - Next.js (static export) + React 19 + TypeScript
 - Tailwind CSS v4 + Motion
-- Node.js (see `.tool-versions`) + npm
+- Node.js (see `.tool-versions`) + pnpm (pinned via `packageManager` in `package.json`)
 - ESLint, Prettier, Knip, and Husky
 
 ## Local Development
 
 ```bash
-npm ci
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Open `http://localhost:3000`.
@@ -21,8 +21,8 @@ Open `http://localhost:3000`.
 ## Checks & Production Build
 
 ```bash
-npm run lint
-npm run check:ts
-npm run knip
-npm run build
+pnpm lint
+pnpm check:ts
+pnpm knip
+pnpm build
 ```
