@@ -44,8 +44,16 @@ function Sticker({ sticker, index, boardRef }: StickerProps) {
       ? Math.max(padY, board.clientHeight - stickerHeight - padY)
       : 220;
 
-    x.set(Math.min(maxX, Math.max(padX, x.get() + stepX)));
-    y.set(Math.min(maxY, Math.max(padY, y.get() + stepY)));
+    if (stepX > 0) {
+      x.set(Math.max(x.get(), Math.min(maxX, x.get() + stepX)));
+    } else if (stepX < 0) {
+      x.set(Math.min(x.get(), Math.max(padX, x.get() + stepX)));
+    }
+    if (stepY > 0) {
+      y.set(Math.max(y.get(), Math.min(maxY, y.get() + stepY)));
+    } else if (stepY < 0) {
+      y.set(Math.min(y.get(), Math.max(padY, y.get() + stepY)));
+    }
   };
 
   return (
