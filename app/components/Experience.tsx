@@ -1,14 +1,36 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Briefcase, Calendar, MapPin } from 'lucide-react';
 import { EXPERIENCE } from '@app/data/profile';
 
 export function Experience() {
   const [selectedId, setSelectedId] = useState(EXPERIENCE[0].id);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const current =
     EXPERIENCE.find((item) => item.id === selectedId) ?? EXPERIENCE[0];
+
+  const handleTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      nextIndex = (index + 1) % EXPERIENCE.length;
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      nextIndex = (index - 1 + EXPERIENCE.length) % EXPERIENCE.length;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = EXPERIENCE.length - 1;
+    }
+    if (nextIndex === null) return;
+
+    event.preventDefault();
+    setSelectedId(EXPERIENCE[nextIndex].id);
+    tabRefs.current[nextIndex]?.focus();
+  };
 
   return (
     <section
@@ -36,16 +58,23 @@ export function Experience() {
           aria-label='Work experience'
           className='flex flex-row gap-2.5 overflow-x-auto pb-2 lg:col-span-4 lg:flex-col lg:overflow-visible lg:pb-0'
         >
-          {EXPERIENCE.map((item) => {
+          {EXPERIENCE.map((item, index) => {
             const active = item.id === current.id;
             return (
               <button
                 key={item.id}
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
+                id={`experience-tab-${item.id}`}
                 type='button'
                 role='tab'
+                tabIndex={active ? 0 : -1}
                 aria-selected={active}
+                aria-controls={`experience-panel-${item.id}`}
                 onClick={() => setSelectedId(item.id)}
-                className='relative shrink-0 cursor-pointer rounded-2xl px-4 py-3.5 text-left transition-transform active:scale-[0.98]'
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
+                className='relative shrink-0 cursor-pointer rounded-2xl px-4 py-3.5 text-left transition-transform focus-visible:ring-2 focus-visible:ring-[var(--ink)] focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98]'
               >
                 {active && (
                   <motion.span
@@ -80,7 +109,10 @@ export function Experience() {
           <AnimatePresence mode='wait'>
             <motion.article
               key={current.id}
+              id={`experience-panel-${current.id}`}
               role='tabpanel'
+              aria-labelledby={`experience-tab-${current.id}`}
+              tabIndex={0}
               initial={{ opacity: 0, y: 14, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
