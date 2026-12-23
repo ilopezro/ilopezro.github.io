@@ -127,13 +127,9 @@ export function Hero() {
           <MagneticLink
             href={SOCIAL_LINKS.github}
             external
-            className='tactile-pill font-display relative inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-sm font-bold text-neutral-900'
+            className='tactile-pill font-display inline-flex items-center gap-2 rounded-2xl bg-[var(--accent)] px-5 py-3 text-sm font-bold text-neutral-900'
             ariaLabel='Isai Lopez Rodas on GitHub'
           >
-            <span
-              className='absolute inset-0 -z-10 rounded-[14px]'
-              style={{ backgroundColor: 'var(--accent)' }}
-            />
             <GitHubIcon className='h-4 w-4' />
             GitHub
             <ArrowUpRight className='h-4 w-4' />
